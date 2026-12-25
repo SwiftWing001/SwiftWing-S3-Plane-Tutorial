@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>完整飞行演示 - SwiftWing S3 Plane Tutorial</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u5b8c\u6574\u98de\u884c\u6f14\u793a";
+        var mkdocs_page_input_path = "\u523a\u5ba2T1\\\u8fdb\u9636\u98de\u884c\\\u5b8c\u6574\u98de\u884c\u6f14\u793a.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> SwiftWing S3 Plane Tutorial
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">主页</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">产品介绍</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B/">产品简介</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E5%85%8D%E8%B4%A3%E5%A3%B0%E6%98%8E/">免责声明</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E7%89%A9%E5%93%81%E6%B8%85%E5%8D%95/">物品清单</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E7%A1%AC%E4%BB%B6%E8%A7%84%E6%A0%BC/">硬件规格</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">快速上手</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%BC%80%E7%AE%B1%E7%BB%84%E8%A3%85/">开箱组装</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E8%AE%BE%E5%A4%87%E7%BB%93%E6%9E%84%E6%A3%80%E6%9F%A5/">设备结构检查</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E7%94%B5%E6%B1%A0%E5%85%85%E7%94%B5/">电池充电</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E9%81%A5%E6%8E%A7%E5%99%A8%E5%85%85%E7%94%B5/">遥控器充电</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%87%86%E5%A4%87%E9%81%A5%E6%8E%A7%E5%99%A8/">准备遥控器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%87%86%E5%A4%87%E9%80%9A%E4%BF%A1%E9%93%BE%E8%B7%AF/">准备通信链路</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/PX4%E9%A3%9E%E6%8E%A7%E6%95%99%E7%A8%8B/">PX4飞控教程</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E9%A3%9E%E8%A1%8C%E5%9C%BA%E5%9C%B0%E5%87%86%E5%A4%87/">飞行场地准备</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%9E%82%E8%B5%B7%E5%9B%BA%E5%AE%9A%E7%BF%BC%E8%B5%B7%E9%A3%9E%E5%89%8D%E5%9C%B0%E9%9D%A2%E6%B5%8B%E8%AF%95/">垂起固定翼起飞前地面测试</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%8F%8C%E5%8F%91%E5%9B%BA%E5%AE%9A%E7%BF%BC%E8%B5%B7%E9%A3%9E%E5%89%8D%E5%9C%B0%E9%9D%A2%E6%B5%8B%E8%AF%95/">双发固定翼起飞前地面测试</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">进阶飞行</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E8%BF%9B%E9%98%B6%E9%A3%9E%E8%A1%8C/%E5%9E%82%E8%B5%B7%E5%9B%BA%E5%AE%9A%E7%BF%BC%E6%89%8B%E5%8A%A8%E9%A3%9E%E8%A1%8C%E4%BB%8B%E7%BB%8D/">垂起固定翼手动飞行介绍</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E8%BF%9B%E9%98%B6%E9%A3%9E%E8%A1%8C/%E5%9E%82%E8%B5%B7%E5%9B%BA%E5%AE%9A%E7%BF%BC%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/">垂起固定翼完整飞行演示</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E8%BF%9B%E9%98%B6%E9%A3%9E%E8%A1%8C/%E5%8F%8C%E5%8F%91%E5%9B%BA%E5%AE%9A%E7%BF%BC%E6%89%8B%E5%8A%A8%E9%A3%9E%E8%A1%8C%E4%BB%8B%E7%BB%8D/">双发固定翼手动飞行介绍</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E8%BF%9B%E9%98%B6%E9%A3%9E%E8%A1%8C/%E5%8F%8C%E5%8F%91%E5%9B%BA%E5%AE%9A%E7%BF%BC%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/">双发固定翼完整飞行演示</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E8%BF%9B%E9%98%B6%E9%A3%9E%E8%A1%8C/%E8%B5%84%E6%BA%90%E4%B8%8B%E8%BD%BD/">资源下载</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">刺客T1</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E7%89%A9%E5%93%81%E6%B8%85%E5%8D%95/">物品清单</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E6%9C%BA%E4%BD%93%E7%BB%84%E8%A3%85/">机体组装</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%87%86%E5%A4%87%E9%81%A5%E6%8E%A7%E5%99%A8/">准备遥控器</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E6%95%B0%E4%BC%A0%E8%BF%9E%E6%8E%A5/">数传连接</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E6%8B%86%E6%A1%A8%E5%9C%B0%E9%9D%A2%E6%B5%8B%E8%AF%95/">拆桨地面测试</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E8%B5%B7%E9%A3%9E%E5%89%8D%E6%A3%80%E6%9F%A5/">起飞前检查</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../%E6%89%8B%E5%8A%A8%E9%A3%9E%E8%A1%8C%E4%BB%8B%E7%BB%8D/">手动飞行介绍</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">完整飞行演示</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_1">准备阶段</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">解锁起飞</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#loiter">固定翼定点飞行（Loiter）</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">降落</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">产品维护</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../%E4%BA%A7%E5%93%81%E7%BB%B4%E6%8A%A4/%E7%BB%B4%E6%8A%A4%E4%BF%9D%E5%85%BB/">维护保养</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../../D6_Pro_%E8%AF%B4%E6%98%8E%E4%B9%A6/">D6 Pro 说明书</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">SwiftWing S3 Plane Tutorial</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">刺客T1</li>
+      <li class="breadcrumb-item active">完整飞行演示</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="t1">刺客T1完整飞行演示</h1>
+<p>本次练习用 <strong>QuadPlane Loiter（旋翼定点）</strong> 垂直起飞，切至 <strong>Loiter（固定翼定点）</strong> 绕圈飞行，最后切回 <strong>QuadPlane Loiter</strong> 减速悬停、返场降落。</p>
+<h2 id="_1">准备阶段</h2>
+<ol>
+<li>检查遥控器和动力电池电量，确认尾管锁紧、两侧机翼卡扣已扣好。飞行前先核对本机设置的盘旋半径和方向，给飞机加速、绕圈和减速留出足够的空域。</li>
+<li>按<a href="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E6%8B%86%E6%A1%A8%E5%9C%B0%E9%9D%A2%E6%B5%8B%E8%AF%95/">拆桨地面测试</a>检查电机倾转、舵面偏转和解锁、上锁动作。对照<a href="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E6%95%B0%E4%BC%A0%E8%BF%9E%E6%8E%A5/">数传连接</a>逐档核对 <strong>QuadPlane Loiter</strong> 和 <strong>Loiter</strong> 对应的拨杆位置，确认本机支持两种模式间的切换。</li>
+<li>测试完成后上锁，断开动力电池。按下图箭头核对三个电机的旋向，装好对应的螺旋桨并锁紧。</li>
+</ol>
+<p><img alt="机头朝左，从上方核对两侧前桨和尾桨的旋向" src="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/image/%E9%A3%9E%E8%A1%8C%E5%89%8D%E6%A3%80%E6%9F%A5/%E6%A1%A8%E5%8F%B6%E6%96%B9%E5%90%91.jpg" /></p>
+<ul>
+<li>绑紧电池，盖好舱盖。双手托住左右机翼背面的重心标记，机头应微微向下。调整方法见<a href="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E8%B5%B7%E9%A3%9E%E5%89%8D%E6%A3%80%E6%9F%A5/">起飞前检查</a>。</li>
+</ul>
+<p><img alt="左右机翼背面的重心标记" src="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/image/%E9%A3%9E%E8%A1%8C%E5%89%8D%E6%A3%80%E6%9F%A5/%E9%87%8D%E5%BF%83%E4%BD%8D%E7%BD%AE.png" /></p>
+<ul>
+<li>将飞机放在平坦、开阔的起飞点，机头迎风。先打开遥控器，油门收至最低，再接通飞机电池，扣好舱盖，连接手机 QGC 地面站。</li>
+</ul>
+<p><img alt="刺客T1放在起飞点，两侧前电机朝上" src="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/image/%E9%A3%9E%E8%A1%8C%E5%89%8D%E6%A3%80%E6%9F%A5/%E8%B5%B7%E9%A3%9E%E7%82%B9.jpg" /></p>
+<h2 id="_2">解锁起飞</h2>
+<ul>
+<li>将模式拨杆切到旋翼定点，检查地面站顶部是否显示 <strong>QuadPlane Loiter</strong>，两侧前电机轴是否都朝上。</li>
+<li>确认定位正常、搜星数大于12颗、电量充足。若地面站仍提示未就绪，先查看消息并排除故障。</li>
+<li>确认起降区域内无人，将左摇杆拨至<strong>右下角</strong>，保持约5秒。解锁后电机开始怠速转动，保持油门最低，将左摇杆的左右方向回中。</li>
+</ul>
+<p><img alt="左摇杆拨至右下角解锁" src="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/image/%E6%8B%86%E6%A1%A8%E5%9C%B0%E9%9D%A2%E6%B5%8B%E8%AF%95/%E8%A7%A3%E9%94%81.jpg" /></p>
+<ul>
+<li>缓慢上推左摇杆，飞机垂直起飞。离地后将油门回到中位，观察飞机能否稳定悬停。</li>
+<li>如下图，地面站左上角显示 <strong>Flying</strong> 和 <strong>QuadPlane Loiter</strong>，下方显示相对高度、升降速度和地速。</li>
+</ul>
+<p><img alt="离地后QGC显示旋翼定点模式，相对高度0.7米" src="../image/%E6%89%8B%E5%8A%A8%E9%A3%9E%E8%A1%8C%E4%BB%8B%E7%BB%8D/%E6%97%8B%E7%BF%BC%E5%AE%9A%E7%82%B9%E6%A8%A1%E5%BC%8F.jpg" /></p>
+<ul>
+<li>在旋翼定点模式下，左摇杆左右控制机头朝向，右摇杆控制前后、左右移动。起飞后先确认飞机对打杆的反应与<a href="../%E6%89%8B%E5%8A%A8%E9%A3%9E%E8%A1%8C%E4%BB%8B%E7%BB%8D/">手动飞行介绍</a>一致。</li>
+</ul>
+<p><img alt="从地面观察刺客T1的机头朝向和机翼姿态" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E7%A9%BA%E4%B8%AD%E5%A7%BF%E6%80%81.jpg" /></p>
+<h2 id="loiter">固定翼定点飞行（Loiter）</h2>
+<p><em>旋翼切换至固定翼</em></p>
+<ol>
+<li>在旋翼定点模式下爬升到预定高度，左摇杆回到中位，待飞机稳定悬停后将机头调整至迎风方向。示例高度约为30米，实际高度要根据周围障碍物和空域限制确定。</li>
+<li>确认前方有足够的加速距离，飞行范围内没有人员、树木、电线等障碍，再将模式拨杆切至 <strong>Loiter</strong>，核对 QGC 左上角的模式名称。</li>
+<li>完成切换后，可仅控制右摇杆调整飞行轨迹，无需控制油门。</li>
+</ol>
+<p><img alt="刺客T1进入固定翼飞行后，机翼倾斜转弯" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E5%9B%BA%E5%AE%9A%E7%BF%BC%E8%BD%AC%E5%BC%AF.jpg" /></p>
+<ul>
+<li>看上图左上角，飞行模式为 <strong>Loiter</strong>。地图上的红线是已经飞过的航迹，红色箭头表示飞机的位置和机头朝向。</li>
+</ul>
+<p><img alt="Loiter飞行计时2分30秒，航向117度，空速20.3米每秒，地速23.1米每秒" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E5%9B%BA%E5%AE%9A%E7%BF%BC%E7%9B%98%E6%97%8B.jpg" /></p>
+<p><em>遥控器操作</em></p>
+<ul>
+<li>正常绕圈时，右摇杆保持回中，由飞控持续转弯和保持高度。无需一直向盘旋内侧打杆，也不用跟着地速变化反复推拉油门。</li>
+<li>盘旋半径取决于飞控设置和飞机的实际转弯能力。右摇杆能否修正航迹、改变目标高度，也与本机的摇杆混控和高度控制设置有关。<strong>未核实设置前，不要靠持续打杆缩小盘旋范围或拉杆爬升。</strong></li>
+<li>留意飞机的高度、空速和剩余电量，给减速、旋翼返场和垂直降落留足电量。若高度持续下降、航迹偏离预定区域或地面站出现告警，及时结束练习，按本机的应急流程处理。</li>
+</ul>
+<h2 id="_3">降落</h2>
+<p><em>退出盘旋，切回旋翼定点</em></p>
+<ul>
+<li>在飞机仍处于 <strong>Loiter</strong> 时，先看清机头朝向和飞行方向。控制飞机选择前方空旷、减速后便于飞回降落点的一段航迹，提前留出减速距离和高度余量。<strong>Loiter 不会自动将飞机带回起飞点。</strong></li>
+<li>将左摇杆油门保持在旋翼悬停中位，右摇杆回中，切至 <strong>QuadPlane Loiter</strong>。核对地面站顶部的完整模式名称，观察飞机减速。此时先保持高度，等飞机停止前移后再调整降落位置。</li>
+</ul>
+<p><img alt="刺客T1在开阔区域减速，准备以旋翼模式返场" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E8%BF%94%E5%9C%BA.jpg" /></p>
+<ul>
+<li>下面两张图是一次切回旋翼后的减速示例。第一张图中，模式已显示 <strong>QuadPlane Loiter</strong>，地速仍有 <strong>19.2 米/秒</strong>。此时飞机还在前移。</li>
+</ul>
+<p><img alt="飞行计时3分21秒，刚切回旋翼定点时地速仍有19.2米每秒" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E5%88%87%E6%8D%A2%E5%90%8E%E5%87%8F%E9%80%9F.jpg" /></p>
+<ul>
+<li>约8秒后，地速降到 <strong>0.1 米/秒</strong>，飞机接近悬停。实际飞行时以目视观察和地速读数为准。减速时机头可能上仰、高度可能增加，切勿按固定秒数开始下降。</li>
+</ul>
+<p><img alt="飞行计时3分29秒，地速降到0.1米每秒" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E6%97%8B%E7%BF%BC%E6%82%AC%E5%81%9C.jpg" /></p>
+<p><em>垂直降落</em></p>
+<ul>
+<li>确认飞机已稳定悬停、降落点无人。根据机头朝向轻打右摇杆，控制飞机水平移动，飞回降落点正上方。右摇杆回中，确认飞机不再侧移。</li>
+</ul>
+<p><img alt="用右摇杆调整飞机在降落点上方的水平位置" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E5%AF%B9%E5%87%86%E9%99%8D%E8%90%BD%E7%82%B9.jpg" /></p>
+<ul>
+<li>缓慢下拉<strong>左摇杆</strong>，控制飞机垂直下降。接近地面时减小下拉幅度，让飞机平稳接地。</li>
+</ul>
+<p><img alt="接近地面时保持两侧机翼水平" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E6%8E%A5%E8%BF%91%E5%9C%B0%E9%9D%A2.jpg" /></p>
+<ul>
+<li>待飞机落稳后，将油门收至最低。</li>
+</ul>
+<p><img alt="刺客T1平稳落在草地上" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E5%B9%B3%E7%A8%B3%E6%8E%A5%E5%9C%B0.jpg" /></p>
+<p><em>上锁断电</em></p>
+<ul>
+<li>如下图，油门已降到 0%，但地面站仍显示 <strong>Armed</strong>，说明飞机仍处于解锁状态。此时不要靠近飞机。</li>
+</ul>
+<p><img alt="QGC左上角仍显示Armed，下方油门Thr为0%" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E6%8E%A5%E5%9C%B0%E8%A7%A3%E9%94%81%E7%8A%B6%E6%80%81.jpg" /></p>
+<ul>
+<li>将左摇杆拨至<strong>左下角</strong>，保持约5秒。确认地面站显示已上锁、飞控红灯闪烁、所有电机停转后，再靠近飞机。</li>
+</ul>
+<p><img alt="左摇杆拨至左下角上锁" src="../../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/image/%E6%8B%86%E6%A1%A8%E5%9C%B0%E9%9D%A2%E6%B5%8B%E8%AF%95/%E4%B8%8A%E9%94%81.jpg" /></p>
+<ul>
+<li>打开舱盖，握住黄色 XT60 插头，先断开飞机动力电池，再长按遥控器电源键关机。</li>
+</ul>
+<p><img alt="红框内为已断开的XT60电池接头" src="../image/%E5%AE%8C%E6%95%B4%E9%A3%9E%E8%A1%8C%E6%BC%94%E7%A4%BA/%E6%96%AD%E5%BC%80%E7%94%B5%E6%B1%A0.jpg" /></p>
+<hr />
+<p><a href="../../../">返回S3总目录</a>　|　<a href="../%E6%89%8B%E5%8A%A8%E9%A3%9E%E8%A1%8C%E4%BB%8B%E7%BB%8D/">上一页 · 手动飞行介绍</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../%E6%89%8B%E5%8A%A8%E9%A3%9E%E8%A1%8C%E4%BB%8B%E7%BB%8D/" class="btn btn-neutral float-left" title="手动飞行介绍"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../../%E4%BA%A7%E5%93%81%E7%BB%B4%E6%8A%A4/%E7%BB%B4%E6%8A%A4%E4%BF%9D%E5%85%BB/" class="btn btn-neutral float-right" title="维护保养">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../%E6%89%8B%E5%8A%A8%E9%A3%9E%E8%A1%8C%E4%BB%8B%E7%BB%8D/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../../%E4%BA%A7%E5%93%81%E7%BB%B4%E6%8A%A4/%E7%BB%B4%E6%8A%A4%E4%BF%9D%E5%85%BB/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
